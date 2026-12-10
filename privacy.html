@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beneath — Privacy Policy</title>
+<meta name="claude:search" content="Privacy policy for Beneath, a multiplayer VR mining game for Meta Quest by Another Dimension. Explains what player data the game uses, which services handle it, and how to ask for it to be deleted. A plain, readable legal page in the game website's dark style.">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and honest, like a well-set memo, in the site's dark mine colours.
+   IDEA: the rules sign at the mine entrance: clear headings, short sections.
+   PICTURE: none needed; a summary table of data up top is the one graphic.
+   COLOUR and TYPE: rock black, warm white text, hazard yellow headings; Silkscreen for headings, Inter body.
+   LAYOUT: one readable column, sticky contents row on wide screens. */
+:root{color-scheme:dark;--bg:#120e0c;--rock:#1d1714;--ink:#f3ede6;--dim:#c4b8ad;--hz:#e8b923}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+.top{background:#0b0908;border-bottom:3px solid #000;padding:14px max(5vw,16px)}
+.top .in{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Silkscreen,monospace;color:var(--hz);font-size:22px;text-decoration:none}
+.hazard{height:12px;background:repeating-linear-gradient(-45deg,var(--hz) 0 18px,#111 18px 36px);border-bottom:3px solid #000}
+main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
+h1{font-family:Silkscreen,monospace;color:var(--hz);font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-family:Silkscreen,monospace;color:var(--hz);font-size:clamp(20px,2.6vw,26px);line-height:1.15;margin:40px 0 10px}
+p,li{color:var(--dim)}
+strong{color:var(--ink)}
+a{color:var(--hz)}
+.meta{color:var(--dim);font-size:15px}
+.box{background:var(--rock);border:3px solid #000;border-radius:14px;padding:18px 20px;margin:22px 0}
+.toc{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:15px;margin:18px 0 0}
+.toc a{text-decoration:none;border-bottom:2px solid rgba(232,185,35,.4)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #3a2f28;vertical-align:top}
+th{color:var(--ink)}
+td{color:var(--dim)}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.back.big{min-height:52px;padding:0 22px;background:var(--hz);color:#1a1205;border-color:#000;box-shadow:0 5px 0 #000}
+.back:focus-visible,.toc a:focus-visible{outline:3px solid var(--hz);outline-offset:2px}
+footer{border-top:3px solid #000;background:#0b0908;padding:22px max(5vw,16px);font-size:14px;color:var(--dim)}
+footer .in{max-width:860px;margin:0 auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #3a2f28}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><div class="in"><a class="brand" href="index.html">BENEATH</a><a class="back" href="index.html">&larr; Back to the game site</a></div></div>
+<div class="hazard" aria-hidden="true"></div>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Beneath, by Another Dimension &middot; Last updated December 10, 2026</p>
+
+  <div class="box">
+    <p style="margin-top:0"><strong>The short version.</strong> Beneath uses your Meta username so other players know who you are, saves your progress (bolts, items, Underground Bucks) on a game server so it isn't lost, and connects you to other players with voice chat. We don't sell your information and we don't show ads.</p>
+    <nav class="toc" aria-label="Sections"><a href="#who">Who we are</a><a href="#collect">What we collect</a><a href="#use">How we use it</a><a href="#services">Services we use</a><a href="#voice">Voice chat</a><a href="#keep">How long we keep it</a><a href="#choices">Your choices</a><a href="#kids">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a></nav>
+  </div>
+
+  <h2 id="who">Who we are</h2>
+  <p>Beneath is a multiplayer virtual reality game for Meta Quest made by <strong>Another Dimension</strong> ("we", "us"). This policy explains what information the game uses when you play, and what you can do about it. It covers the Beneath game and this website.</p>
+
+  <h2 id="collect">What we collect</h2>
+  <table class="stack">
+    <thead><tr><th>Information</th><th>Where it comes from</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Your Meta username and Meta user ID for this app</td><td>Your Meta account, through Meta's platform on the headset</td><td>To show your name to other players and on leaderboards</td></tr>
+      <tr><td>A random player ID made by the game</td><td>Created on your headset the first time you play</td><td>To link your headset to your saved progress</td></tr>
+      <tr><td>Game progress: bolts, bolts earned, Underground Bucks, items you own, the pickaxe and backpack you picked</td><td>Your play</td><td>To save your progress and stop cheating</td></tr>
+      <tr><td>Your in-game look: colour and the cosmetics you wear</td><td>Your choices in the game</td><td>So other players see you as you chose</td></tr>
+      <tr><td>Voice audio while you play online</td><td>Your headset microphone</td><td>Live voice chat with other players in your room</td></tr>
+      <tr><td>Basic connection data, such as your IP address and region</td><td>Your internet connection</td><td>To connect you to game servers and other players</td></tr>
+    </tbody>
+  </table>
+  <p>We do not ask for your real name, email address, phone number, location or payment details inside the game. This website does not use tracking cookies or analytics. It remembers your "effects on/off" choice in your own browser, and loads its fonts from Google Fonts, which sees your IP address when it sends them.</p>
+
+  <h2 id="use">How we use it</h2>
+  <ul>
+    <li>To run the game: connect you to rooms, sync players, and carry live voice chat.</li>
+    <li>To save your progress on our game server, so it's still there next time.</li>
+    <li>To show your name above your player, on the sales board and on leaderboards.</li>
+    <li>To keep the game fair: the server checks how many bolts you earn and spend, and limits how fast they can be added.</li>
+    <li>To fix bugs and answer you if you contact us.</li>
+  </ul>
+  <p>We don't sell your information, and we don't use it for advertising.</p>
+
+  <h2 id="services">Services we use</h2>
+  <p>Beneath relies on a few outside services to work. Each handles your data under its own privacy policy:</p>
+  <ul>
+    <li><strong>Meta Platform</strong> (Meta Platforms, Inc.): signs you in with your Meta account and provides your username. Meta may also collect information about how you use apps on its devices. See <a href="https://www.meta.com/legal/quest/privacy-policy/">Meta's privacy policy</a>.</li>
+    <li><strong>PlayFab</strong> (Microsoft): stores your player ID, progress, items, currencies and display name. See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>.</li>
+    <li><strong>Photon</strong> (Exit Games): connects players into rooms and relays voice chat. See <a href="https://www.photonengine.com/privacy">Photon's privacy policy</a>.</li>
+    <li><strong>dreamlo</strong>: hosts the global leaderboard, which shows your in-game name and bolts earned.</li>
+  </ul>
+
+  <h2 id="voice">Voice chat</h2>
+  <p>When you play online, your microphone audio is sent live to other players in your room so you can talk. We don't record or store voice chat. The game also measures how loud you are, because the cave monster can hear you, but that measurement stays on your headset and isn't saved.</p>
+  <p>You can mute your microphone at any time with your headset's system settings. Please be kind: other players can hear you.</p>
+
+  <h2 id="keep">How long we keep it</h2>
+  <p>We keep your saved progress for as long as your account is active, so you don't lose it. If you ask us to delete your data, we delete your saved progress and player record from our game server. Some information may stay with the services above for a short time under their own rules.</p>
+
+  <h2 id="choices">Your choices and rights</h2>
+  <ul>
+    <li><strong>See or delete your data:</strong> ask us (see Contact) and tell us your Meta username. We'll delete your saved progress and player record.</li>
+    <li><strong>Voice:</strong> mute your microphone whenever you like.</li>
+    <li><strong>Stop playing:</strong> uninstalling the game removes the data stored on your headset. Your saved progress stays on the server until you ask us to delete it.</li>
+  </ul>
+  <p>Depending on where you live (for example the EU, the UK or California), you may have extra rights, such as asking what data we hold, correcting it, or objecting to how it's used. Contact us and we'll help.</p>
+
+  <h2 id="kids">Children</h2>
+  <p>Beneath is a multiplayer game with live voice chat with strangers. It is not meant for children under 13, and we don't knowingly collect information from them. If you believe a child under 13 has been playing, contact us and we'll delete their data. Meta accounts for younger players are managed by a parent through Meta's own tools.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>If the game starts using information in a new way, we'll update this page and change the date at the top. Big changes will also be announced in our Discord.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions, or want your data deleted? Reach Another Dimension on our Discord: <a href="https://discord.gg/td92dTyGAR">discord.gg/td92dTyGAR</a>. See also our <a href="terms.html">Terms of Service</a>.</p>
+  <p style="margin-top:40px"><a class="back big" href="index.html">&larr; Back to the Beneath site</a></p>
+</main>
+<footer><div class="in">&copy; 2026 Another Dimension &middot; <a href="index.html">Beneath game site</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beneath — VR mining game</title>
+<meta name="claude:search" content="Website for Beneath, a multiplayer VR mining game for Meta Quest. A dark cave-themed game landing page with a glowing ore illustration, how-to-play steps, features, cosmetics and FAQ. Like a game studio homepage or a VR game launch site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a dark, playful mining poster — spooky but fun, written like the game talks (short, all-caps signs).
+   IDEA: a mine shaft cut open, lit by your flashlight, ore glowing in the rock.
+   PICTURE: big layered SVG cave cross-section: timber entrance, crystal veins, a beam, a pair of eyes deep down.
+   COLOUR and TYPE: rock black-brown, hazard yellow #e8b923, crystal cyan/green/violet/orange; Silkscreen pixel titles (the game's sign font) + Inter.
+   LAYOUT: full-width bands; hero poster, steps along a shaft, feature cards, ore scroller, cosmetics, FAQ, footer. */
+:root{color-scheme:dark;--bg:#120e0c;--rock:#1d1714;--rock2:#2a211c;--ink:#f3ede6;--dim:#b3a79c;--hz:#e8b923;--cy:#33d9ff;--gr:#40ff99;--vi:#bf4cff;--or:#ff8c33}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.px{font-family:Silkscreen,monospace;letter-spacing:.02em}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0 0 12px;max-width:68ch;color:var(--dim)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(18,14,12,.88);backdrop-filter:blur(8px);border-bottom:2px solid #000}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-size:22px;color:var(--hz);text-decoration:none;display:flex;gap:10px;align-items:center}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+nav .links a{text-decoration:none;color:var(--dim);font-weight:600;padding:8px 2px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:3px solid #000;border-radius:10px;background:var(--hz);color:#1a1205;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #000;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #000}
+.btn:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);box-shadow:none}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 80% at 70% 30%,#2b2019 0%,var(--bg) 60%);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(56px,10vw,128px);color:var(--hz);text-shadow:0 6px 0 #000;margin:10px 0 14px}
+.hero .tag{font-size:clamp(20px,2.4vw,28px);color:var(--ink);font-weight:800;margin-bottom:14px;max-width:22ch;line-height:1.2}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 10px}
+.small{font-size:13px;color:var(--dim)}
+/* intro loader */
+.loader{position:fixed;inset:0;z-index:50;background:#070504;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .5s,visibility .5s}
+.loader.done{opacity:0;visibility:hidden}
+.lname{font-size:clamp(44px,9vw,96px);color:var(--hz);text-shadow:0 6px 0 #000}
+.lmsg{color:var(--ink);min-height:1.6em;font-size:clamp(14px,2vw,18px)}
+.lbar{width:min(80vw,420px);height:22px;border:3px solid var(--ink);padding:3px}
+.lbar i{display:block;height:100%;width:0;background:var(--ink)}
+.lskip{background:none;border:0;color:var(--dim);font-size:13px;cursor:pointer;min-height:44px;padding:0 12px}
+.lskip:focus-visible{outline:2px solid var(--hz)}
+/* grain */
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-5%)}100%{transform:translate(0,0)}}
+/* flashlight hero */
+.hero2{position:relative;min-height:min(100svh,920px);display:grid;place-items:center;overflow:hidden;text-align:center;background:#000;--mx:62%;--my:46%}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.dark{position:absolute;inset:0;background:rgba(4,3,2,.94);-webkit-mask:radial-gradient(circle min(34vmax,360px) at var(--mx) var(--my),transparent 0,rgba(0,0,0,.25) 45%,#000 100%);mask:radial-gradient(circle min(34vmax,360px) at var(--mx) var(--my),transparent 0,rgba(0,0,0,.25) 45%,#000 100%)}
+.herotext{position:relative;z-index:2;padding:90px max(5vw,16px) 70px;max-width:980px}
+.kicker{color:var(--hz);font-size:14px;display:inline-block;background:rgba(0,0,0,.72);border:2px solid #000;border-radius:8px;padding:6px 12px}
+.logo2{font-size:clamp(64px,15vw,200px);color:var(--hz);text-shadow:0 8px 0 #000,0 0 40px rgba(232,185,35,.35);margin:12px 0 10px;animation:flick 7s infinite}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.hero2 .tag{font-size:clamp(20px,2.6vw,30px);font-weight:800;color:var(--ink);margin:0 auto 22px;max-width:24ch;line-height:1.2;text-shadow:0 3px 0 #000}
+.hero2 .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.hint{display:block;text-shadow:0 2px 0 #000}
+.down{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;color:var(--hz);text-decoration:none;font-size:26px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* ore marquee */
+.marquee{overflow:hidden;background:#0b0908;border-bottom:3px solid #000;padding:12px 0}
+.track{display:flex;gap:40px;width:max-content;animation:slide 38s linear infinite;font-size:16px}
+.track span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.track i{width:12px;height:12px;border:2px solid #000;display:inline-block}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.fx{min-height:44px;padding:0 14px;border:2px solid var(--dim);border-radius:10px;background:none;color:var(--dim);font:600 14px Inter;cursor:pointer}
+.fx:focus-visible{outline:2px solid var(--hz)}
+/* effects off: everything still, nothing hidden */
+:root[data-fx=off] *{animation:none!important;transition:none!important}
+:root[data-fx=off] .rv{opacity:1;transform:none}
+:root[data-fx=off] .dark{-webkit-mask:radial-gradient(circle 60vmax at 50% 45%,transparent 0,rgba(0,0,0,.4) 60%,#000 100%);mask:radial-gradient(circle 60vmax at 50% 45%,transparent 0,rgba(0,0,0,.4) 60%,#000 100%)}
+:root[data-fx=off] .grain{display:none}
+/* titles drawn in the game's font (rendered to images, see footer credit) */
+.htype{display:block;height:clamp(34px,4.6vw,56px);width:auto;max-width:100%;object-fit:contain;object-position:left}
+.logo2 img{display:block;width:min(86vw,760px);height:auto;margin:0 auto;filter:drop-shadow(0 0 26px rgba(232,185,35,.35))}
+.logo img{height:22px;width:auto;display:block}
+.studio{height:clamp(28px,3.4vw,40px);width:auto;max-width:100%;display:block;margin-top:4px}
+/* discord */
+.btn.discord{background:#5865f2;color:#fff}
+.btn.discord.sm{min-height:44px;padding:0 14px}
+.dci{width:22px;height:22px;flex:none}
+@media(max-width:600px){.btn.discord.sm span{display:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#5865f2;color:#fff;font-weight:700;padding:12px 18px;border:3px solid #000;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.shotbox{margin:0}.shotbox figcaption{margin-top:8px}
+.poster{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:4px solid #000;border-radius:16px;box-shadow:0 10px 0 #000,0 24px 40px rgba(0,0,0,.6)}
+/* gallery */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:24px}
+.gal figure{flex:0 0 min(78vw,560px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:3px solid #000;border-radius:12px}
+.gal figcaption{font-weight:600;margin-top:8px}
+.cosimg{width:100%;aspect-ratio:16/9;object-fit:cover;border:4px solid #000;border-radius:14px;box-shadow:0 10px 0 #000;display:block}
+.ore .price{display:block;margin-top:4px;color:var(--hz);font-weight:700}
+.ore{flex-basis:220px;padding:10px}
+.orephoto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:2px solid #000;border-radius:10px;margin-bottom:10px}
+.ore b{display:flex;align-items:center;justify-content:center;gap:8px}
+.ore .dot{width:12px;height:12px;border:2px solid #000;display:inline-block}
+.glow{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.eyes{animation:blink 6s infinite}
+@keyframes blink{0%,92%,100%{opacity:1}95%{opacity:0}}
+.hazard{height:18px;background:repeating-linear-gradient(-45deg,var(--hz) 0 22px,#111 22px 44px);border-block:3px solid #000}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{background:var(--rock);border:3px solid #000;border-radius:14px;padding:20px;position:relative}
+.step svg{width:64px;height:64px;display:block;margin-bottom:12px}
+.step h3{margin-bottom:8px}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.feat{background:linear-gradient(180deg,var(--rock2),var(--rock));border:3px solid #000;border-radius:14px;padding:22px}
+.feat h3{color:var(--hz);margin-bottom:8px;font-family:Silkscreen,monospace;font-size:18px}
+.feat p{margin:0}
+/* ore scroller */
+.ores{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:22px}
+.ore{flex:0 0 200px;scroll-snap-align:start;background:var(--rock);border:3px solid #000;border-radius:14px;padding:16px;text-align:center}
+.ore svg{width:120px;height:110px}
+.ore b{display:block;font-family:Silkscreen,monospace}
+.scrollbtns{display:flex;gap:10px;margin-top:6px}
+.scrollbtns button{min-width:48px;min-height:44px;border:3px solid #000;border-radius:10px;background:var(--rock2);color:var(--ink);font:700 18px Inter;cursor:pointer}
+.scrollbtns button:focus-visible{outline:3px solid var(--cy)}
+/* cosmetics */
+.cos{background:#0d1512}
+.cos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.terminal{background:#06140c;border:6px solid #2b3a2a;border-radius:14px;padding:18px;box-shadow:inset 0 0 0 2px #000,0 12px 0 #000;font-family:Silkscreen,monospace;color:#7cff9a}
+.terminal .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tile{border:2px dashed rgba(124,255,154,.5);border-radius:8px;padding:10px 6px;text-align:center;font-size:12px}
+.tile svg{width:56px;height:44px;display:block;margin:4px auto}
+.tile .p{display:inline-block;background:#f2f2f2;color:#111;border-radius:999px;padding:1px 10px;margin-top:6px}
+.terminal .bar{display:flex;justify-content:space-between;font-size:13px;color:#2e7a45}
+/* faq */
+.faq details{background:var(--rock);border:3px solid #000;border-radius:12px;margin:12px 0;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:800;min-height:52px;display:flex;align-items:center;list-style:none}
+.faq summary::after{content:"+";margin-left:auto;color:var(--hz);font:700 22px Silkscreen,monospace}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:14px}
+footer{background:#0b0908;border-top:3px solid #000}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero .wrap,.cos .wrap{grid-template-columns:minmax(0,1fr)}.steps,.feats{grid-template-columns:minmax(0,1fr)}nav .links{width:100%;margin:0;gap:14px}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="px lname">BENEATH</div>
+  <div class="px lmsg" id="lmsg">WARMING UP MACHINES</div>
+  <div class="lbar"><i id="lfill"></i></div>
+  <button type="button" class="px lskip" id="lskip">CLICK TO SKIP</button>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="logo px" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 9 Q13 0 23 9" fill="none" stroke="#e8b923" stroke-width="4" stroke-linecap="round"/><rect x="11" y="7" width="4" height="17" rx="1" fill="#8a5a33"/></svg><img src="img/type/logo-small.png" alt="Beneath" width="141" height="36"></a>
+  <div class="links"><a href="#play">How to play</a><a href="#shots">Screenshots</a><a href="#features">Features</a><a href="#ores">Ores</a><a href="#cosmetics">Cosmetics</a><a href="#faq">FAQ</a></div>
+  <button type="button" class="fx" id="fx" aria-pressed="true">Effects on</button><a class="btn discord sm" href="#discord" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="#5865f2"/><circle cx="15" cy="11" r="1.6" fill="#5865f2"/></svg><span>Discord</span></a><a class="btn" href="#get">Play on Quest</a>
+</div></nav>
+
+<header class="hero2" id="top">
+  <img class="bgimg" src="img/cave-crystal.jpg" alt="">
+  <div class="dark" id="dark" aria-hidden="true"></div>
+  <div class="herotext">
+    <span class="px kicker">A GAME BY ANOTHER DIMENSION &middot; MULTIPLAYER VR FOR META QUEST</span>
+    <h1 class="logo2"><img src="img/type/logo.png" alt="Beneath" width="1328" height="360"></h1>
+    <p class="tag">Grab a pickaxe. Climb into the dark. Don't make a sound.</p>
+    <div class="cta"><a class="btn" href="#get">Get it on Meta Quest</a><a class="btn discord" href="#discord"><svg class="dci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="#5865f2"/><circle cx="15" cy="11" r="1.6" fill="#5865f2"/></svg>Join the Discord</a><a class="btn ghost" href="#shots">See screenshots</a></div>
+    <span class="small hint">Move your mouse or finger: that's your flashlight.</span>
+  </div>
+  <a class="down px" href="#play" aria-label="Scroll down">&darr;</a>
+</header>
+<div class="hazard" aria-hidden="true"></div>
+<div class="marquee" aria-hidden="true"><div class="track px" id="track"></div></div>
+
+<section class="band" id="play"><div class="wrap">
+  <h2><img class="htype" src="img/type/h-play.png" alt="How it plays" width="675" height="120"></h2>
+  <p>Every trip down follows the same loop, and every trip goes a little deeper.</p>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24 Q32 4 54 24" fill="none" stroke="#9aa3ad" stroke-width="7" stroke-linecap="round"/><rect x="29" y="16" width="7" height="44" rx="2" fill="#8a5a33" stroke="#000" stroke-width="2"/></svg><h3>Gear up</h3><p>Grab a pickaxe and a backpack from the dispenser in the lobby. Bigger bags carry 25, 50 or 100 ores.</p></div>
+    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 56 L32 10 L44 56Z" fill="#33d9ff" stroke="#000" stroke-width="3"/><path d="M8 58 L16 30 L24 58Z" fill="#bf4cff" stroke="#000" stroke-width="3"/></svg><h3>Dig</h3><p>Head down the mine with your flashlight and swing at the glowing ore in the walls until it breaks loose.</p></div>
+    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="36" r="12" fill="none" stroke="#e8b923" stroke-width="6"/><circle cx="44" cy="26" r="9" fill="none" stroke="#e8b923" stroke-width="5"/></svg><h3>Sell</h3><p>Carry it back up and feed it to the ore grinder. Rarer, heavier ore pays more bolts.</p></div>
+    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="32" rx="9" ry="5" fill="#ff3b2f"/><ellipse cx="44" cy="32" rx="9" ry="5" fill="#ff3b2f"/></svg><h3>Stay quiet</h3><p>Something down there listens. Talk too loud on voice chat and it will come for you.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="shots" style="padding-top:0"><div class="wrap">
+  <h2><img class="htype" src="img/type/h-shots.png" alt="Screenshots" width="687" height="120"></h2>
+  <p>Straight from the game.</p>
+  <div class="gal" id="gal" tabindex="0">
+    <figure><img src="img/lobby.jpg" alt="The lobby hall with the mine entrance at the end" loading="lazy"><figcaption>The lobby, where every trip starts</figcaption></figure>
+    <figure><img src="img/mine-entrance.jpg" alt="The timber mine entrance with THE MINE sign between dirt mounds" loading="lazy"><figcaption>The way down</figcaption></figure>
+    <figure><img src="img/cave-crystal.jpg" alt="Glowing cyan crystals lit by a flashlight in a dark cave" loading="lazy"><figcaption>Glowing crystals in the beam of your light</figcaption></figure>
+    <figure><img src="img/grinder.jpg" alt="The ore grinder machine with its green screen and hazard stripes" loading="lazy"><figcaption>The ore grinder turns ore into bolts</figcaption></figure>
+    <figure><img src="img/walk-in-shop.jpg" alt="The walk-in shop dispenser machine with TAKE YOUR STUFF and PUT ITEMS IN slots" loading="lazy"><figcaption>The dispenser: pickaxes and backpacks</figcaption></figure>
+    <figure><img src="img/cosmetics.jpg" alt="The cosmetics room with the COSMETICS sign, the shop terminal and hat pedestals" loading="lazy"><figcaption>The cosmetics shop</figcaption></figure>
+    <figure><img src="img/tunnel.jpg" alt="A timber-framed mine tunnel leading into the dark" loading="lazy"><figcaption>Old timbers hold up the tunnels</figcaption></figure>
+    <figure><img src="img/cave-1.jpg" alt="Gold ore glowing on the cave floor in a flashlight beam" loading="lazy"><figcaption>Gold, deep in the caves</figcaption></figure>
+    <figure><img src="img/cave-3.jpg" alt="Ore scattered across a cave chamber lit by a flashlight" loading="lazy"><figcaption>A chamber full of ore</figcaption></figure>
+    <figure><img src="img/racks.jpg" alt="The pickaxe and backpack racks in the lobby" loading="lazy"><figcaption>Pickaxe and backpack racks</figcaption></figure>
+    <figure><img src="img/wardrobe.jpg" alt="The wardrobe and the full-length mirror in the lobby" loading="lazy"><figcaption>The wardrobe and mirror</figcaption></figure>
+  </div>
+  <div class="scrollbtns"><button type="button" id="gprev" aria-label="Previous screenshot">←</button><button type="button" id="gnext" aria-label="Next screenshot">→</button></div>
+</div></section>
+
+<section class="band" id="features" style="background:var(--rock)"><div class="wrap">
+  <h2><img class="htype" src="img/type/h-feat.png" alt="What lives down there" width="1199" height="120"></h2>
+  <div class="feats">
+    <div class="feat"><h3>Arm locomotion</h3><p>No joysticks: you climb, run and jump by swinging your arms, the way VR gorilla games move.</p></div>
+    <div class="feat"><h3>Real darkness</h3><p>The lobby is lit; the caves are not. Your flashlight is the only light, and the cave fog swallows the rest.</p></div>
+    <div class="feat"><h3>A monster that hears you</h3><p>It hunts by sound, voices included. Whisper, or bring friends who can run faster than you.</p></div>
+    <div class="feat"><h3>Play together</h3><p>Online rooms with voice chat. Mine side by side, race each other to the grinder, see everyone's sales on the board.</p></div>
+    <div class="feat"><h3>Ore index & leaderboard</h3><p>Every ore you sell is logged on the index board, and the top earners show on the global board.</p></div>
+    <div class="feat"><h3>Your save follows you</h3><p>Bolts, cosmetics and gear are saved online, and your name is your Meta username.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="ores"><div class="wrap">
+  <h2><img class="htype" src="img/type/h-ores.png" alt="Ore in the walls" width="882" height="120"></h2>
+  <p>Eleven kinds of ore hide in the rock, from plain Stone to Diamond. Prices are what the grinder pays, in bolts per 100 lb.</p>
+  <div class="ores" id="oreRow"></div>
+  <div class="scrollbtns"><button type="button" id="prev" aria-label="Previous ores">←</button><button type="button" id="next" aria-label="Next ores">→</button></div>
+</div></section>
+
+<section class="band cos" id="cosmetics"><div class="wrap">
+  <div>
+    <h2><img class="htype" src="img/type/h-cos.png" alt="Look the part" width="736" height="120"></h2>
+    <p>Walk through the side door off the lobby to the cosmetics shop. Point your controller at the terminal, pull the trigger, and buy hats and glasses with <b style="color:#7cff9a">Underground Bucks</b>.</p>
+    <p>Then try them on in the mirror and swap them any time at the wardrobe.</p>
+  </div>
+  <figure class="shotbox"><img class="cosimg" src="img/cosmetics.jpg" alt="The cosmetics room in Beneath: the COSMETICS sign, the laser-pointer shop terminal, an Underground Bucks sign and pedestals with hats" loading="lazy"><figcaption class="small">In game: the cosmetics shop.</figcaption></figure>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap" style="max-width:860px">
+  <h2><img class="htype" src="img/type/h-faq.png" alt="FAQ" width="199" height="120"></h2>
+  <details><summary>What do I need to play?</summary><p>A Meta Quest headset and an internet connection. The game signs you in with your Meta account and saves your progress online.</p></details>
+  <details><summary>Can I play with friends?</summary><p>Yes. Beneath is multiplayer with voice chat, so you can mine together in the same cave. Just keep it down near the monster.</p></details>
+  <details><summary>What are bolts and Underground Bucks?</summary><p>Bolts are what you earn from selling ore, and you spend them on pickaxes and backpacks. Underground Bucks are a separate currency for cosmetics.</p></details>
+  <details><summary>Does my progress save?</summary><p>Yes, your bolts, gear and cosmetics are stored online with your account.</p></details>
+  <details><summary>What data does the game use?</summary><p>Your Meta username, your saved progress and live voice chat. Read the full <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p></details>
+  <details><summary>How do I move?</summary><p>Push off the ground and walls with your hands, like the arm-swinging movement of VR gorilla games. It takes a minute to learn and then it's hard to stop.</p></details>
+</div></section>
+
+<section class="band" id="get" style="background:var(--hz);color:#1a1205"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+  <div><h2><img class="htype" src="img/type/h-get.png" alt="Ready to go down?" width="948" height="120"></h2><p style="color:#3a2a08;margin:0">Beneath is made for Meta Quest. The store link goes here once the page is live.</p></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn discord" href="#discord"><svg class="dci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="#5865f2"/><circle cx="15" cy="11" r="1.6" fill="#5865f2"/></svg>Join the Discord</a><a class="btn" style="background:#120e0c;color:var(--hz)" href="#get">Store page coming soon</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:32px"><div class="wrap"><div><span class="small">Made by</span><br><img class="studio" src="img/type/studio.png" alt="Another Dimension" width="803" height="96"></div><div class="small" style="max-width:52ch">Beneath is a VR mining game for Meta Quest by Another Dimension. Titles use the font &ldquo;Gorilla tag font&rdquo; by Khristianw (<a href="https://fontstruct.com/fontstructions/show/2322110">fontstruct.com</a>), shown as images.</div><a class="btn discord" href="#discord"><svg class="dci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="#5865f2"/><circle cx="15" cy="11" r="1.6" fill="#5865f2"/></svg>Discord</a><a class="small" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a><a class="small" href="terms.html" target="_blank" rel="noopener">Terms of Service</a><a class="small" href="#top">Back to top &uarr;</a></div></footer>
+
+<script>
+{
+  // from the game's ore catalog: name, colour, bolts per 100 lb at the grinder
+  const ores=[["#7e7a74","Stone",3],["#7e7f81","Coal",9],["#d2703a","Copper",18],["#8a6a5c","Iron",29],["#ff7a12","Amber",47],["#f5bc22","Gold",88],["#3fb070","Jade",133],["#9a3ff0","Amethyst",147],["#e7485c","Ruby",177],["#12c455","Emerald",221],["#1fa2ff","Diamond",353]];
+  // put the Discord invite here (like https://discord.gg/abc123) and every Discord button uses it
+  const DISCORD_URL='https://discord.gg/td92dTyGAR';
+  const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);
+  document.querySelectorAll('a.discord').forEach(a=>{
+    if(DISCORD_URL){a.href=DISCORD_URL;a.target='_blank';a.rel='noopener';}
+    else a.addEventListener('click',e=>{e.preventDefault();toast.textContent='Discord invite coming soon';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2200);});
+  });
+  const root=document.documentElement;
+  // effects: on unless the device asks for less motion; the button flips it
+  let fxOn=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{const s=localStorage.getItem('beneathFx');if(s)fxOn=s==='on';}catch(e){}
+  const fxBtn=document.getElementById('fx');
+  const setFx=on=>{fxOn=on;root.dataset.fx=on?'on':'off';fxBtn.textContent=on?'Effects on':'Effects off';fxBtn.setAttribute('aria-pressed',on);};
+  setFx(fxOn);
+  fxBtn.addEventListener('click',()=>{setFx(!fxOn);try{localStorage.setItem('beneathFx',fxOn?'on':'off');}catch(e){}});
+
+  // intro loader with the game's own loading lines
+  const msgs=["WARMING UP MACHINES","POLISHING PICKAXES","EMPTYING BACKPACKS","COUNTING ORE","OILING THE GRINDER","CHARGING FLASHLIGHTS","CHECKING FOR MONSTERS","DIGGING A BIT DEEPER"];
+  const loader=document.getElementById('loader'),lfill=document.getElementById('lfill'),lmsg=document.getElementById('lmsg');
+  let seen=false;try{seen=sessionStorage.getItem('beneathIntro')==='1';}catch(e){}
+  const finish=()=>{loader.classList.add('done');try{sessionStorage.setItem('beneathIntro','1');}catch(e){}};
+  if(seen||!fxOn){finish();}
+  else{
+    const t0=performance.now(),dur=2600;
+    const tick=now=>{const k=Math.min(1,(now-t0)/dur);lfill.style.width=(k*100)+'%';lmsg.textContent=k>=1?'READY':msgs[Math.floor(k*msgs.length)%msgs.length];if(k<1&&!loader.classList.contains('done'))requestAnimationFrame(tick);else setTimeout(finish,250);};
+    requestAnimationFrame(tick);
+  }
+  document.getElementById('lskip').addEventListener('click',finish);
+
+  // flashlight follows the pointer; on touch it drifts on its own until you drag
+  const hero=document.querySelector('.hero2');let touched=false;
+  const aim=(x,y)=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(x-r.left)+'px');hero.style.setProperty('--my',(y-r.top)+'px');};
+  hero.addEventListener('pointermove',e=>{touched=true;aim(e.clientX,e.clientY);});
+  const drift=t=>{if(!touched&&fxOn){const r=hero.getBoundingClientRect();aim(r.left+r.width*(.5+.28*Math.sin(t/2100)),r.top+r.height*(.45+.18*Math.sin(t/1300)));}requestAnimationFrame(drift);};
+  requestAnimationFrame(drift);
+
+  // ore marquee (doubled so it loops seamlessly)
+  const tr=document.getElementById('track');
+
+  // fade sections in as they scroll up
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.step,.feat,.gal figure,.ore,.faq details,.shotbox,.band h2').forEach(el=>{el.classList.add('rv');io.observe(el);});
+
+  const row=document.getElementById('oreRow');
+  row.innerHTML=ores.map(([c,n,v])=>`<div class="ore"><img class="orephoto" src="img/ore-${n.toLowerCase()}.jpg" alt="${n} ore in the cave" loading="lazy"><b><i class="dot" style="background:${c}"></i>${n}</b><span class="price">${v} bolts / 100 lb</span></div>`).join('');
+  const items=ores.map(([c,n,v])=>`<span><i style="background:${c}"></i>${n.toUpperCase()} ${v}</span>`).join('');
+  tr.innerHTML=items+items;
+  document.querySelectorAll('.ore').forEach(el=>{el.classList.add('rv');io.observe(el);});
+  const gal=document.getElementById('gal'), gstep=()=>gal.querySelector('figure').getBoundingClientRect().width+18;
+  document.getElementById('gprev').addEventListener('click',()=>gal.scrollBy({left:-gstep(),behavior:'smooth'}));
+  document.getElementById('gnext').addEventListener('click',()=>gal.scrollBy({left:gstep(),behavior:'smooth'}));
+  gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gal.scrollBy({left:gstep()});if(e.key==='ArrowLeft')gal.scrollBy({left:-gstep()});});
+  const step=()=>row.querySelector('.ore').getBoundingClientRect().width+16;
+  document.getElementById('prev').addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));
+  document.getElementById('next').addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
+  row.tabIndex=0;row.addEventListener('keydown',e=>{if(e.key==='ArrowRight')row.scrollBy({left:step()});if(e.key==='ArrowLeft')row.scrollBy({left:-step()});});
+}
+</script>
+</body>
+</html>

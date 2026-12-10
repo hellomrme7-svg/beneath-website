@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beneath — Terms of Service</title>
+<meta name="claude:search" content="Terms of Service for Beneath, a multiplayer VR mining game for Meta Quest by Another Dimension. The rules for playing: behaviour, cheating, in-game currencies and items, bans and liability. A plain, readable legal page in the game website's dark style.">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and honest, like a well-set memo, in the site's dark mine colours.
+   IDEA: the rules sign at the mine entrance: clear headings, short sections.
+   PICTURE: none needed; a summary table of data up top is the one graphic.
+   COLOUR and TYPE: rock black, warm white text, hazard yellow headings; Silkscreen for headings, Inter body.
+   LAYOUT: one readable column, sticky contents row on wide screens. */
+:root{color-scheme:dark;--bg:#120e0c;--rock:#1d1714;--ink:#f3ede6;--dim:#c4b8ad;--hz:#e8b923}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+.top{background:#0b0908;border-bottom:3px solid #000;padding:14px max(5vw,16px)}
+.top .in{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Silkscreen,monospace;color:var(--hz);font-size:22px;text-decoration:none}
+.hazard{height:12px;background:repeating-linear-gradient(-45deg,var(--hz) 0 18px,#111 18px 36px);border-bottom:3px solid #000}
+main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
+h1{font-family:Silkscreen,monospace;color:var(--hz);font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-family:Silkscreen,monospace;color:var(--hz);font-size:clamp(20px,2.6vw,26px);line-height:1.15;margin:40px 0 10px}
+p,li{color:var(--dim)}
+strong{color:var(--ink)}
+a{color:var(--hz)}
+.meta{color:var(--dim);font-size:15px}
+.box{background:var(--rock);border:3px solid #000;border-radius:14px;padding:18px 20px;margin:22px 0}
+.toc{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:15px;margin:18px 0 0}
+.toc a{text-decoration:none;border-bottom:2px solid rgba(232,185,35,.4)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #3a2f28;vertical-align:top}
+th{color:var(--ink)}
+td{color:var(--dim)}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.back.big{min-height:52px;padding:0 22px;background:var(--hz);color:#1a1205;border-color:#000;box-shadow:0 5px 0 #000}
+.back:focus-visible,.toc a:focus-visible{outline:3px solid var(--hz);outline-offset:2px}
+footer{border-top:3px solid #000;background:#0b0908;padding:22px max(5vw,16px);font-size:14px;color:var(--dim)}
+footer .in{max-width:860px;margin:0 auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #3a2f28}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><div class="in"><a class="brand" href="index.html">BENEATH</a><a class="back" href="index.html">&larr; Back to the game site</a></div></div>
+<div class="hazard" aria-hidden="true"></div>
+<main>
+  <h1>Terms of Service</h1>
+  <p class="meta">Beneath, by Another Dimension &middot; Last updated December 10, 2026</p>
+
+  <div class="box">
+    <p style="margin-top:0"><strong>The short version.</strong> Have fun, be decent to other players, don't cheat. Bolts, Underground Bucks and in-game items are part of the game and have no real-world money value. If you break the rules we can remove you from the game.</p>
+    <nav class="toc" aria-label="Sections"><a href="#agree">Agreeing</a><a href="#who">Who can play</a><a href="#account">Your account</a><a href="#conduct">Rules</a><a href="#items">Currencies and items</a><a href="#purchases">Purchases</a><a href="#ours">Our stuff</a><a href="#third">Other services</a><a href="#end">Bans</a><a href="#asis">No guarantees</a><a href="#liability">Liability</a><a href="#changes">Changes</a><a href="#contact">Contact</a></nav>
+  </div>
+
+  <h2 id="agree">Agreeing to these terms</h2>
+  <p>These terms are an agreement between you and <strong>Another Dimension</strong> ("we", "us"), the makers of Beneath. By downloading or playing Beneath, or using this website, you agree to them and to our <a href="privacy.html">Privacy Policy</a>. If you don't agree, please don't play.</p>
+  <p>Beneath is distributed through the Meta Quest store, so Meta's own terms also apply to your Meta account and store purchases.</p>
+
+  <h2 id="who">Who can play</h2>
+  <p>Beneath has online voice chat with other players and is meant for people aged 13 and over. If you're under the age of adulthood where you live, a parent or guardian should read these terms with you. You must also meet Meta's age rules for your Meta account.</p>
+
+  <h2 id="account">Your account</h2>
+  <ul>
+    <li>You play with your Meta account, and your Meta username is the name other players see.</li>
+    <li>Your progress is saved on our game server and linked to your headset. Reinstalling the game or changing headsets may start a new save.</li>
+    <li>You're responsible for what happens on your account while you play.</li>
+  </ul>
+
+  <h2 id="conduct">Rules of play</h2>
+  <p>When you play Beneath, you agree not to:</p>
+  <ul>
+    <li>Harass, threaten, bully or abuse other players, in voice chat or any other way.</li>
+    <li>Use hate speech, or say or show sexual, violent or otherwise harmful content.</li>
+    <li>Cheat: use mods, hacks, scripts, exploits or modified game files, or tamper with your save, bolts, Underground Bucks or items.</li>
+    <li>Take advantage of bugs on purpose. If you find one, tell us on Discord.</li>
+    <li>Sell, trade or give away accounts, items or currencies for real money or outside the game.</li>
+    <li>Pretend to be someone else, including us or another player.</li>
+    <li>Attack, overload or interfere with the game, its servers or other players' connections.</li>
+    <li>Break any law while playing.</li>
+  </ul>
+
+  <h2 id="items">Bolts, Underground Bucks and items</h2>
+  <ul>
+    <li><strong>Bolts</strong> are earned by selling ore in the game. <strong>Underground Bucks</strong> are a separate currency used for cosmetics. Items include cosmetics and gear.</li>
+    <li>They are a limited licence to use content inside Beneath. You don't own them, and they have <strong>no real-world money value</strong>. They can't be exchanged for money, refunded for money, or moved out of the game.</li>
+    <li>We may change prices, balance the game, rename, change or remove currencies and items, or reset progress (for example after a bug or cheating). We'll try to be fair about it.</li>
+    <li>If we find currencies or items were gained by cheating or by a bug, we may remove them.</li>
+  </ul>
+
+  <h2 id="purchases">Purchases</h2>
+  <p>If Beneath sells anything for real money (for example packs of Underground Bucks), the purchase is handled by the Meta Quest store under Meta's terms, including its refund rules. Once Underground Bucks are added to your account, they follow the rules in the section above. Prices are shown before you buy.</p>
+
+  <h2 id="ours">Our stuff</h2>
+  <p>Beneath, including its code, art, sounds, maps, characters, name and logo, belongs to Another Dimension or the people who license it to us. We give you a personal, non-transferable right to play the game on your headset for your own enjoyment. You may stream and post videos and screenshots of yourself playing. You may not copy, resell, reverse engineer or redistribute the game.</p>
+
+  <h2 id="third">Other services</h2>
+  <p>Beneath uses services run by other companies, such as Meta (sign-in), Microsoft PlayFab (saves), Photon (multiplayer and voice) and dreamlo (leaderboard). They're covered by their own terms, and we aren't responsible for them. The game may stop working fully if one of them is unavailable.</p>
+
+  <h2 id="end">Bans and ending</h2>
+  <p>If you break these terms, we may warn you, mute you, remove your progress, or block you from playing, temporarily or permanently, without refunding in-game currencies or items. You can stop playing at any time; see the <a href="privacy.html#choices">Privacy Policy</a> to have your data deleted. We may also change, pause or stop running Beneath, and we'll try to give notice in our Discord if we do.</p>
+
+  <h2 id="asis">No guarantees</h2>
+  <p>Beneath is provided "as is". We work hard on it, but we can't promise it will always be available, free of bugs, or that your progress will never be lost. VR can cause motion sickness: take breaks, play in a clear space, and follow Meta's health and safety guidance.</p>
+
+  <h2 id="liability">Our liability</h2>
+  <p>To the extent the law allows, Another Dimension isn't liable for indirect or consequential losses, or for loss of in-game progress, currencies or items. Nothing in these terms limits rights you have under consumer law that can't be taken away.</p>
+
+  <h2 id="changes">Changes to these terms</h2>
+  <p>We may update these terms as the game changes. We'll change the date at the top and announce big changes in our Discord. If you keep playing after a change, the new terms apply.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions about these terms, or want to report a player? Reach Another Dimension on our Discord: <a href="https://discord.gg/td92dTyGAR">discord.gg/td92dTyGAR</a>.</p>
+
+  <p style="margin-top:40px"><a class="back big" href="index.html">&larr; Back to the Beneath site</a></p>
+</main>
+<footer><div class="in">&copy; 2026 Another Dimension &middot; <a href="index.html">Beneath game site</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a></div></footer>
+</body>
+</html>
