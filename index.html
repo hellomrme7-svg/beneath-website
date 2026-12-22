@@ -22,7 +22,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:104px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){:root:not([data-fx=on]){scroll-behavior:auto}:root:not([data-fx=on]) *{animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .px{font-family:Silkscreen,monospace;letter-spacing:.02em}
@@ -189,6 +189,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 /* phones: the menu scrolls away with the page and its links are one swipeable row */
 @media(max-width:700px){html{scroll-padding-top:0}nav{position:static}nav .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;order:3}nav .links a{white-space:nowrap}nav .fx{margin-left:auto}.bgimg{object-position:71% 50%}#new,#play,#ores{scroll-margin-top:28px}}
 </style>
+<link rel="stylesheet" href="effects.css?v=1">
 </head>
 <body>
 <div class="loader" id="loader" role="status" aria-live="polite">
@@ -213,6 +214,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
     <p class="tag">Grab a pickaxe. Climb into the dark. Don't make a sound.</p>
     <div class="cta"><a class="btn meta" href="#get">Wishlist on Meta Quest</a><a class="btn discord" href="#discord"><svg class="dci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="#5865f2"/><circle cx="15" cy="11" r="1.6" fill="#5865f2"/></svg>Join the Discord</a><a class="btn ghost" href="#shots">See screenshots</a></div>
     <span class="small hint">Move your mouse or finger: that's your flashlight.</span>
+    <button type="button" class="fxask" id="fxAsk">Turn the effects on</button>
   </div>
   <a class="down px" href="#shots" aria-label="Scroll down">&darr;</a>
 </header>
@@ -274,7 +276,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 
 <section class="band" id="ores" style="padding-top:0"><div class="wrap">
   <h2><img class="htype" src="img/type/h-ores.png" alt="Ore in the walls" width="882" height="120"></h2>
-  <p>Eleven kinds of ore hide in the rock, from plain Stone to Diamond. Prices are what the grinder pays, in bolts per 100 lb.</p>
+  <p>Eleven kinds of ore hide in the rock, from plain Stone to Diamond. Prices are what the grinder pays, in bolts per 100 lb. Go on, hit one. (Bolts you mine here stay here.)</p>
   <div class="ores" id="oreRow"></div>
   <div class="scrollbtns"><button type="button" id="prev" aria-label="Previous ores">←</button><button type="button" id="next" aria-label="Next ores">→</button></div>
 </div></section>
@@ -292,6 +294,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 <section class="band faq" id="faq"><div class="wrap" style="max-width:860px">
   <h2><img class="htype" src="img/type/h-faq.png" alt="FAQ" width="199" height="120"></h2>
   <details><summary>What do I need to play?</summary><p>A Meta Quest headset and an internet connection. The game signs you in with your Meta account and saves your progress online.</p></details>
+  <details><summary>Is it out yet?</summary><p>Not yet, it's coming soon. The store page is up, so you can add it to your wishlist on Meta Quest now.</p></details>
   <details><summary>Can I play with friends?</summary><p>Yes. Beneath is multiplayer with voice chat, so you can mine together in the same cave. Just keep it down near the monsters.</p></details>
   <details><summary>What are bolts and Underground Bucks?</summary><p>Bolts are what you earn from selling ore, and you spend them on pickaxes and backpacks. Underground Bucks (UB) are a separate currency for cosmetics, and you get them for reaching every 20th level.</p></details>
   <details><summary>How do levels work?</summary><p>You get XP for selling ore and for time spent in the game. Level 20 unlocks the Gold pick and the Huge bag, and level 40 unlocks the Crystal pick and the Mega bag.</p></details>
@@ -301,7 +304,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 </div></section>
 
 <section class="band" id="get" style="background:var(--hz);color:#1a1205"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
-  <div><h2><img class="htype" src="img/type/h-get.png" alt="Ready to go down?" width="948" height="120"></h2><p style="color:#3a2a08;margin:0">Beneath is on the Meta store. Add it to your wishlist so you don't lose track of it.</p></div>
+  <div><h2><img class="htype" src="img/type/h-get.png" alt="Ready to go down?" width="948" height="120"></h2><p style="color:#3a2a08;margin:0">Beneath is coming soon to Meta Quest. Add it to your wishlist on the Meta store so you don't miss it.</p></div>
   <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn discord" href="#discord"><svg class="dci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="#5865f2"/><circle cx="15" cy="11" r="1.6" fill="#5865f2"/></svg>Join the Discord</a><a class="btn meta" id="metaMain" style="background:#120e0c;color:var(--hz)" href="#get">Wishlist on Meta Quest</a></div>
 </div></section>
 
@@ -314,7 +317,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
   // put the Discord invite here (like https://discord.gg/abc123) and every Discord button uses it
   const DISCORD_URL='https://discord.gg/td92dTyGAR';
   // put the Meta store page link here and every Wishlist button uses it
-  const META_URL='';
+  const META_URL='https://www.meta.com/en-gb/experiences/beneath/1483490051513415/';
   // Miner Shop, from the game: name, what you get, bolts, level needed
   const gear=[['Pickaxes',[['Iron pick','1.6x swing power',120,0],['Gold pick','2.4x swing power',450,20],['Crystal pick','3.6x swing power',1800,40]]],
     ['Backpacks',[['Big bag','Holds 25 ores',120,0],['Huge bag','Holds 50 ores',400,20],['Mega bag','Holds 100 ores',1000,40]]]];
@@ -367,13 +370,14 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 
   // price boards
   const nut='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l8 4.5v9L10 19l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
+  const num=p=>`<span class="num" data-n="${p}">${p.toLocaleString('en-US')}</span>`;
   const line=(n,d,cost,lvl)=>`<li><div class="what"><b>${n}</b><span>${d}</span></div>${lvl?`<span class="lvl">LVL ${lvl}</span>`:''}<span class="cost">${cost}</span></li>`;
-  document.getElementById('gearRow').innerHTML=gear.map(([t,list])=>`<div class="board"><h3>${t}</h3><ul>${list.map(([n,d,p,l])=>line(n,d,nut+p.toLocaleString('en-US')+'<span class="sr"> bolts</span>',l)).join('')}</ul></div>`).join('');
-  document.getElementById('fitRow').innerHTML=`<h3>Cosmetics</h3><ul>${fits.map(([n,d,p])=>line(n,d,p?p+' UB':'Free',0)).join('')}</ul>`;
+  document.getElementById('gearRow').innerHTML=gear.map(([t,list])=>`<div class="board"><h3>${t}</h3><ul>${list.map(([n,d,p,l])=>line(n,d,nut+num(p)+'<span class="sr"> bolts</span>',l)).join('')}</ul></div>`).join('');
+  document.getElementById('fitRow').innerHTML=`<h3>Cosmetics</h3><ul>${fits.map(([n,d,p])=>line(n,d,p?num(p)+' UB':'Free',0)).join('')}</ul>`;
   document.querySelectorAll('.board').forEach(el=>{el.classList.add('rv');io.observe(el);});
 
   const row=document.getElementById('oreRow');
-  row.innerHTML=ores.map(([c,n,v])=>`<div class="ore"><img class="orephoto" src="img/ore-${n.toLowerCase()}.jpg" alt="${n} ore in the cave" loading="lazy"><b><i class="dot" style="background:${c}"></i>${n}</b><span class="price">${v} bolts / 100 lb</span></div>`).join('');
+  row.innerHTML=ores.map(([c,n,v])=>`<div class="ore"><button type="button" class="mine" data-color="${c}" data-bolts="${v}" aria-label="Mine the ${n} ore"><img class="orephoto" src="img/ore-${n.toLowerCase()}.jpg" alt="" loading="lazy"></button><b><i class="dot" style="background:${c}"></i>${n}</b><span class="price">${v} bolts / 100 lb</span></div>`).join('');
   const items=ores.map(([c,n,v])=>`<span><i style="background:${c}"></i>${n.toUpperCase()} ${v}</span>`).join('');
   tr.innerHTML=items+items;
   document.querySelectorAll('.ore').forEach(el=>{el.classList.add('rv');io.observe(el);});
@@ -383,5 +387,6 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
   row.tabIndex=0;row.addEventListener('keydown',e=>{if(e.key==='ArrowRight')row.scrollBy({left:step()});if(e.key==='ArrowLeft')row.scrollBy({left:-step()});});
 }
 </script>
+<script src="effects.js?v=1"></script>
 </body>
 </html>
